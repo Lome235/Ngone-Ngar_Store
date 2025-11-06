@@ -1,0 +1,48 @@
+// --- Bannière automatique ---
+let currentBanner = 0;
+const banners = document.querySelectorAll(".banner-img");
+
+setInterval(() => {
+  banners[currentBanner].classList.remove("active");
+  currentBanner = (currentBanner + 1) % banners.length;
+  banners[currentBanner].classList.add("active");
+}, 5000);
+
+// --- Chargement des produits ---
+const container = document.getElementById("product-container");
+const buttons = document.querySelectorAll(".catalogue-btn");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const category = btn.dataset.category;
+    showProducts(category);
+  });
+});
+
+function showProducts(category) {
+  container.innerHTML = "";
+  products[category].forEach(prod => {
+    const card = document.createElement("div");
+    card.classList.add("product-card");
+    card.innerHTML = `
+      <img src="${prod.img}" alt="${prod.name}">
+      <h3>${prod.name}</h3>
+      <p>${prod.price}</p>
+      <button onclick="openWhatsApp('${prod.name}', '${prod.price}')">Commander</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// --- Panier WhatsApp ---
+function openWhatsApp(name, price) {
+  const phone = "23562047426";
+  const message = `Bonjour, je suis intéressé par le produit : ${name} à ${price}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+}
+
+// --- Mode sombre ---
+const themeToggle = document.getElementById("theme-toggle");
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});

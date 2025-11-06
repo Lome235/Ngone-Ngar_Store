@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngone-Ngar.Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <script defer src="products.js"></script>
+</head>
+
+<body>
+  <!-- Animation de chargement -->
+  <div id="loader">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="site-name">Ngone<span class="dot-big">•</span>Ngar.Store</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#catalogue">Catalogue</a></li>
+        <li><a href="#collections">Collections</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="language-selector">
+        <select id="langSelect">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+        </select>
+      </div>
+
+      <!-- Bouton thème sombre/clair -->
+      <label class="switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
+
+      <!-- Icônes WhatsApp & Panier -->
+      <a href="https://wa.me/23562047426" target="_blank" class="whatsapp-icon">
+        <img src="assets/icones/whatsapp.svg" alt="WhatsApp" />
+      </a>
+      <div id="cart-icon">
+        <img src="assets/icones/icon-cart.svg" alt="Panier" />
+        <span id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANIER LATERAL -->
+  <aside id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Mon panier</h2>
+      <button id="close-cart">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-footer">
+      <p>Total: <span id="cart-total">0 FCFA</span></p>
+      <button id="checkout">Commander</button>
+    </div>
+  </aside>
+
+  <!-- SECTION ACCUEIL / BANNIERE -->
+  <section id="home">
+    <div class="banner-slider">
+      <img src="assets/Banner/banner.png" alt="Bannière 1" class="active">
+      <img src="assets/Banner/banner2.png" alt="Bannière 2">
+      <img src="assets/Banner/banner3.png" alt="Bannière 3">
+      <div class="overlay">
+        <h1>Bienvenue  <span>Ngone-Ngar </span></h1>
+        <p>Découvrez nos tenues stylées et nos collections exclusives</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CATALOGUE -->
+  <section id="catalogue">
+    <h2>Catalogue</h2>
+    <div class="catalogue-grid">
+      <div class="catalogue-item" data-category="sweats">
+        <img src="assets/sweats/cover.jpg" alt="Sweats">
+        <h3>Sweats</h3>
+      </div>
+      <div class="catalogue-item" data-category="tshirts">
+        <img src="assets/T-shirt/cover1.png" alt="T-Shirts">
+        <h3>T-Shirts</h3>
+      </div>
+      <div class="catalogue-item" data-category="pantalons">
+        <img src="assets/pantalons/cover.jpg" alt="Pantalons">
+        <h3>Pantalons</h3>
+      </div>
+      <div class="catalogue-item" data-category="sneakers">
+        <img src="assets/Sneakers/air.jpg" alt="Sneakers">
+        <h3>Sneakers</h3>
+      </div>
+      <div class="catalogue-item" data-category="accessoires">
+        <img src="assets/Accessoire/cover.jpg" alt="Accessoires">
+        <h3>Accessoires</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION COLLECTIONS -->
+  <section id="collections">
+    <h2>Collections</h2>
+    <div class="collections-grid">
+      <img src="assets/collections/col1.jpg" alt="Collection 1">
+      <img src="assets/collections/col2.jpg" alt="Collection 2">
+      <img src="assets/collections/col3.jpg" alt="Collection 3" class="bottom-image">
+    </div>
+  </section>
+
+  <!-- SECTION PRODUITS (dynamique via JS) -->
+  <section id="products-section" class="hidden">
+    <h2 id="category-title"></h2>
+    <div id="product-list"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Ngone-Ngar.Store - Tous droits réservés</p>
+  </footer>
+</body>
+</html>

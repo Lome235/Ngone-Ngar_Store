@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngone-Ngar_Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="assets/logo/logo.png" alt="Ngone-Ngar Logo" class="logo" />
+      <h1>Ngone-Ngar_Store</h1>
+    </div>
+
+    <div class="actions">
+      <button id="theme-toggle">🌗</button>
+      <a href="https://wa.me/23562047426" class="whatsapp-btn" target="_blank">WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="banner">
+    <img src="assets/banner/banner1.jpg" alt="Bannière 1" class="banner-img active" />
+    <img src="assets/banner/banner2.jpg" alt="Bannière 2" class="banner-img" />
+    <img src="assets/banner/banner3.jpg" alt="Bannière 3" class="banner-img" />
+  </section>
+
+  <nav class="catalogue-menu">
+    <button class="catalogue-btn" data-category="sweats">Sweats</button>
+    <button class="catalogue-btn" data-category="tshirts">T-Shirts</button>
+    <button class="catalogue-btn" data-category="sneakers">Sneakers</button>
+    <button class="catalogue-btn" data-category="accessoires">Accessoires</button>
+  </nav>
+
+  <main id="product-container" class="product-grid"></main>
+
+  <footer>
+    <p>© 2025 Ngone-Ngar_Store — Tous droits réservés.</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

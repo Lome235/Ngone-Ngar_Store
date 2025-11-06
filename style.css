@@ -1,0 +1,387 @@
+/* -----------------------------
+   RESET & BASE
+----------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fdfdfd;
+  color: #111;
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+
+.hidden {
+  display: none;
+}
+
+/* -----------------------------
+   HEADER
+----------------------------- */
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.logo .dot-big {
+  color: #be8181;
+  font-size: 2rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ff0048;
+}
+
+/* Header right actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.language-selector select {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px;
+  background: white;
+}
+
+/* WhatsApp icon */
+.whatsapp-icon img {
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+/* Panier icon */
+#cart-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+#cart-icon img {
+  width: 28px;
+  height: 28px;
+}
+
+#cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff0048;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+
+/* -----------------------------
+   SWITCH THEME (style iPhone)
+----------------------------- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 50px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #474343;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* -----------------------------
+   LOADER (3 points)
+----------------------------- */
+#loader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  z-index: 2000;
+}
+
+#loader .dot {
+  width: 10px;
+  height: 10px;
+  background: #39493e;
+  border-radius: 50%;
+  animation: bounce 0.8s infinite alternate;
+}
+
+#loader .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+#loader .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); opacity: 0.6; }
+}
+
+/* -----------------------------
+   BANNIÈRE SLIDER
+----------------------------- */
+.banner-slider {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.banner-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.banner-slider img.active {
+  opacity: 1;
+}
+
+.banner-slider .overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.banner-slider h1 span {
+  color: #ff0048;
+}
+
+/* -----------------------------
+   CATALOGUE
+----------------------------- */
+#catalogue {
+  padding: 120px 5% 60px;
+  text-align: center;
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.catalogue-item {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.catalogue-item:hover {
+  transform: scale(1.05);
+}
+
+.catalogue-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+
+.catalogue-item h3 {
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+/* -----------------------------
+   COLLECTIONS
+----------------------------- */
+#collections {
+  padding: 60px 5%;
+}
+
+.collections-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.collections-grid img {
+  width: 30%;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.4s;
+}
+
+.collections-grid img:hover {
+  transform: scale(1.05);
+}
+
+.collections-grid .bottom-image {
+  width: 100%;
+}
+
+/* -----------------------------
+   PANIER LATÉRAL
+----------------------------- */
+#cart-sidebar {
+  position: fixed;
+  right: -400px;
+  top: 0;
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  padding: 20px;
+  z-index: 1000;
+}
+
+#cart-sidebar.open {
+  right: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.cart-footer {
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+#checkout {
+  background: #ff0048;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+#checkout:hover {
+  background: #e0003f;
+}
+
+/* -----------------------------
+   MODE SOMBRE
+----------------------------- */
+body.dark {
+  background-color: #383636;
+  color: #f0f0f0;
+}
+
+body.dark header {
+  background: #1b1b1b;
+  box-shadow: 0 2px 10px rgba(255,255,255,0.05);
+}
+
+body.dark .catalogue-item,
+body.dark #cart-sidebar {
+  background: #1f1f1f;
+  color: #eee;
+  box-shadow: none;
+}
+
+body.dark nav a:hover {
+  color: #deffe6;
+}
+
+/* -----------------------------
+   FOOTER
+----------------------------- */
+footer {
+  text-align: center;
+  padding: 40px 0;
+  background: #fafafa;
+  color: #555;
+  font-size: 14px;
+}

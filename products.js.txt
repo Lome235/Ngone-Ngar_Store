@@ -1,0 +1,19 @@
+const products = {
+  sweats: [
+    { name: "Sweat Oversize Rose", price: "15.000 FCFA", img: "assets/sweats/sweat1.jpg" },
+    { name: "Sweat Noir Logo", price: "17.500 FCFA", img: "assets/sweats/sweat2.jpg" }
+  ],
+  tshirts: [
+    { name: "T-shirt Blanc Basique", price: "8.000 FCFA", img: "assets/tshirts/tshirt1.jpg" },
+    { name: "T-shirt Ngone-Ngar", price: "10.000 FCFA", img: "assets/tshirts/tshirt2.jpg" }
+  ],
+  sneakers: [
+    { name: "Sneakers Blanches", price: "25.000 FCFA", img: "assets/sneakers/sneakers1.jpg" },
+    { name: "Sneakers Noires", price: "27.000 FCFA", img: "assets/sneakers/sneakers2.jpg" }
+  ],
+  accessoires: [
+    { name: "Casquette Logo", price: "6.000 FCFA", img: "assets/accessoires/accessoire1.jpg" },
+    { name: "Sac Bandoulière", price: "15.000 FCFA", img: "assets/accessoires/accessoire2.jpg" }
+  ]
+};
+
